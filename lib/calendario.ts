@@ -78,7 +78,7 @@ function deMes(mes: number, i: Idioma): string {
 export type PlazoVisible = {
   titulo: string;
   detalle: string;
-  /** «1–30» y «de enero», o «abril–30» y «de junio». */
+  /** «1–30» y «de enero», o «Hasta el 30» y «de junio» (renta: empieza en abril). */
   dias: string;
   mes: string;
   /** Días hasta que empieza (si no ha empezado) o hasta el último día (si está abierto). */
@@ -108,7 +108,7 @@ export function proximosPlazos(hoy: string, i: Idioma, n = 3): PlazoVisible[] {
     .slice(0, n)
     .map(({ p, ini, fin }) => {
       const abierto = ini <= t;
-      const dias = p.mesHasta !== undefined ? `${MESES[i][p.mes]}–${p.hasta}` : `${p.desde}–${p.hasta}`;
+      const dias = p.mesHasta !== undefined ? `${i === "ca" ? "Fins al" : "Hasta el"} ${p.hasta}` : `${p.desde}–${p.hasta}`;
       return {
         titulo: p.titulo[i],
         detalle: p.detalle[i],
