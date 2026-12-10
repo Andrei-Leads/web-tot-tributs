@@ -1,0 +1,310 @@
+@import "tailwindcss";
+@import "@andrei-leads/core/styles.css";
+
+/*
+ * Tot Tributs: «despacho de barrio». Papel cálido, tinta azul (el azul de su logo de franjas) y un
+ * toque de lacre para lo que vence. Títulos en Newsreader (serif editorial), texto en Instrument Sans.
+ * Líneas finas como en un libro de cuentas. Solo --color-primario se sobrescribe desde site.config.
+ */
+@theme {
+  --color-fondo: #f6f2ea;
+  --color-superficie: #fffdf8;
+  --color-alterna: #ece5d8;
+  --color-texto: #18202e;
+  --color-texto-suave: #4f5867; /* 6,6:1 sobre el fondo */
+  --color-borde: #d8cfbf;
+  --color-primario: #1f4472; /* tinta azul; 9,6:1 con blanco */
+  --color-sobre-primario: #ffffff;
+  --color-acento: #a8442a; /* lacre: plazos y detalles; 5,6:1 sobre el fondo */
+  --color-foco: #a8442a;
+  --color-tinta: #101a2b; /* bloques oscuros (CTA, pie) */
+  --font-titulo: var(--font-newsreader), Georgia, serif;
+  --font-texto: var(--font-instrument), system-ui, sans-serif;
+  --radius-boton: 999px;
+  --radius-tarjeta: 18px;
+  --radius-foto: 14px;
+  --text-display: clamp(2.6rem, 1.6rem + 4.4vw, 5.4rem);
+  --text-h2: clamp(2rem, 1.45rem + 2.2vw, 3.3rem);
+  --text-cuerpo: 1.0625rem;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--font-texto);
+    font-size: var(--text-cuerpo);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 3px;
+  }
+  [data-oscuro] :focus-visible {
+    outline-color: #f2c9a8;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .contenedor {
+    width: 100%;
+    max-width: calc(1200px + 2 * clamp(20px, 5vw, 56px));
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 56px);
+  }
+  .seccion {
+    padding-block: clamp(72px, 9vw, 128px);
+  }
+  .titular {
+    font-family: var(--font-titulo);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .h2 {
+    margin: 0;
+    font-family: var(--font-titulo);
+    font-size: var(--text-h2);
+    font-weight: 400;
+    letter-spacing: -0.018em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .antetitulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-acento);
+  }
+  .antetitulo::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+  }
+  .regla {
+    border-top: 1px solid var(--color-borde);
+  }
+  .cifras {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* ---------- Botones ---------- */
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding-inline: 24px;
+    border-radius: var(--radius-boton);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.15;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 180ms ease-out,
+      color 180ms ease-out,
+      border-color 180ms ease-out,
+      transform 120ms ease-out;
+    user-select: none;
+  }
+  .boton:active {
+    transform: scale(0.97);
+  }
+  .boton-primario {
+    background: var(--color-primario);
+    color: var(--color-sobre-primario);
+  }
+  .boton-contorno {
+    border: 1.5px solid var(--color-texto);
+    color: var(--color-texto);
+  }
+  .boton-claro {
+    background: var(--color-superficie);
+    color: var(--color-tinta);
+  }
+  .boton-claro-contorno {
+    border: 1.5px solid rgb(255 255 255 / 0.55);
+    color: #fff;
+  }
+  @media (hover: hover) {
+    .boton-primario:hover {
+      background: color-mix(in oklab, var(--color-primario) 82%, black);
+    }
+    .boton-contorno:hover {
+      background: var(--color-texto);
+      color: var(--color-fondo);
+    }
+    .boton-claro:hover {
+      background: #f1e6d6;
+    }
+    .boton-claro-contorno:hover {
+      border-color: #fff;
+      background: rgb(255 255 255 / 0.08);
+    }
+  }
+  .enlace-flecha {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--color-primario);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    min-height: 44px;
+  }
+  .enlace-flecha svg {
+    transition: translate 180ms ease-out;
+  }
+  @media (hover: hover) {
+    .enlace-flecha:hover svg {
+      translate: 4px 0;
+    }
+  }
+
+  /* ---------- Legales: el <article> y el <h1> los pone core ---------- */
+  .lectura-legal article {
+    margin: 0;
+    max-width: 68ch;
+    padding: 0;
+    line-height: 1.65;
+  }
+  .lectura-legal h1 {
+    font-family: var(--font-titulo);
+    font-size: clamp(2.25rem, 1.6rem + 3vw, 3.8rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    margin-bottom: 0.75rem;
+  }
+  .lectura-legal h2 {
+    font-family: var(--font-titulo);
+    font-size: 24px;
+    font-weight: 500;
+  }
+  .lectura-legal a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ---------- Cabecera: se vuelve sólida al bajar (solo CSS) ---------- */
+.cabecera::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in oklab, var(--color-fondo) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-borde);
+}
+@keyframes cabecera-solida {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cabecera::before {
+      animation: cabecera-solida linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80px;
+    }
+  }
+}
+
+/* ---------- Menú móvil: hoja inferior ---------- */
+.menu-hoja {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: 88dvh;
+  overflow: auto;
+  border: 0;
+}
+.menu-hoja::backdrop {
+  background: rgb(16 26 43 / 0.5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-hoja {
+    transition:
+      opacity 240ms ease-out,
+      translate 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      display 240ms allow-discrete,
+      overlay 240ms allow-discrete;
+  }
+  .menu-hoja:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .menu-hoja:popover-open {
+      opacity: 0;
+      translate: 0 32px;
+    }
+  }
+}
+
+/* ---------- Calendario del hero: hoja con renglones ---------- */
+.hoja-calendario {
+  background-color: var(--color-superficie);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, color-mix(in oklab, var(--color-primario) 7%, transparent) 31px 32px);
+  box-shadow:
+    0 1px 0 var(--color-borde),
+    0 30px 60px -30px rgb(16 26 43 / 0.35);
+}
+.hoja-calendario::before {
+  /* margen rojo de libreta */
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 54px;
+  width: 1px;
+  background: color-mix(in oklab, var(--color-acento) 45%, transparent);
+}
+
+/* Entrada suave del hero */
+@media (prefers-reduced-motion: no-preference) {
+  .entrar {
+    animation: entrar 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .entrar-2 {
+    animation-delay: 120ms;
+  }
+  .entrar-3 {
+    animation-delay: 240ms;
+  }
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
