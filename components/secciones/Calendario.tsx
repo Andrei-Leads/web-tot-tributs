@@ -12,10 +12,9 @@ export async function Calendario({ className }: { className?: string }) {
   return (
     <section aria-labelledby="calendario-titulo" className={cn("hoja-calendario relative overflow-hidden rounded-tarjeta", className)}>
       <div className="flex items-baseline justify-between gap-3 border-b border-borde py-4 pr-5 pl-[74px]">
-        <h2 id="calendario-titulo" className="font-titulo text-[24px] leading-tight">
+        <h3 id="calendario-titulo" className="font-titulo text-[24px] leading-tight">
           {tx.calendarioTitulo}
-        </h2>
-        <p className="text-[12px] font-semibold tracking-[0.12em] text-texto-suave uppercase max-sm:hidden">{tx.calendarioSub}</p>
+        </h3>
       </div>
       <ol>
         {plazos.map((p, i) => (

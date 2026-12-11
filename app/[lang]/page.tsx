@@ -7,18 +7,20 @@ import { Equipo } from "@/components/secciones/Equipo";
 import { Hero } from "@/components/secciones/Hero";
 import { ListaServicios } from "@/components/secciones/ListaServicios";
 import { Proceso } from "@/components/secciones/Proceso";
+import { Plazos } from "@/components/secciones/Plazos";
 import { Publicos } from "@/components/secciones/Publicos";
 import { contexto } from "@/lib/idioma";
 
 /**
- * Inicio: hero con próximos plazos → para quién → servicios (índice) → equipo → cómo trabajamos →
+ * Inicio: hero con la foto del despacho → para quién → servicios (índice) → próximos plazos → equipo →
+ * cómo trabajamos →
  * dónde estamos (mapa) → llamada final.
  */
 export default async function Inicio() {
   const { tx, config } = await contexto();
   return (
     <>
-      <Hero contacto={config.contacto} />
+      <Hero config={config} />
       <Publicos servicios={config.servicios} />
 
       <section aria-labelledby="servicios-titulo" className="contenedor seccion">
@@ -37,6 +39,8 @@ export default async function Inicio() {
         </div>
         <ListaServicios servicios={config.servicios} className="mt-12" />
       </section>
+
+      <Plazos />
 
       <section aria-labelledby="equipo-titulo" className="border-y border-borde bg-superficie">
         <div className="contenedor seccion grid gap-12 lg:grid-cols-[0.75fr_1.6fr] lg:gap-16">

@@ -145,7 +145,7 @@ export default defineSiteConfig({
       { nombre: "Anna Maria Soriano", cargo: "Graduada tributaria · Área fiscal y contable", foto: { src: "/fotos/anna-maria-soriano.webp", alt: "Anna Maria Soriano", origen: "cliente" } },
     ],
   },
-  imagenesHero: [],
+  imagenesHero: [{ src: "/fotos/despacho-equipo.webp", alt: "El equipo de Tot Tributs trabajando en el despacho de la calle del Clot", origen: "cliente" }],
   galeria: [],
   preguntas: [],
   marca: {},

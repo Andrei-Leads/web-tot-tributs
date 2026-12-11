@@ -56,6 +56,12 @@ const ES = {
   faltan: (n: number) => (n === 0 ? "Empieza hoy" : n === 1 ? "Empieza mañana" : `Empieza en ${n} días`),
   enPlazo: (n: number) => (n === 0 ? "Último día hoy" : n === 1 ? "Queda 1 día" : `Quedan ${n} días`),
   calendarioNota: "Plazos generales de la Agencia Tributaria. Si el último día es festivo, pasa al siguiente hábil.",
+  plazosAntetitulo: "Calendario del contribuyente",
+  plazosTitulo: "Los plazos de Hacienda, siempre a la vista",
+  plazosTexto:
+    "Estos son los próximos vencimientos para autónomos, empresas y particulares. Si llevamos tus impuestos, nos ocupamos de ellos: te pedimos los papeles con tiempo y los presentamos en plazo.",
+  plazosEnlace: "Ver el servicio fiscal",
+  heroFotoPie: "Nuestro despacho, a pie de calle",
   // Públicos
   paraQuienAntetitulo: "Para quién trabajamos",
   paraQuienTitulo: "Cada cliente tiene su papeleo",
@@ -179,6 +185,12 @@ const CA: Textos = {
   faltan: (n: number) => (n === 0 ? "Comença avui" : n === 1 ? "Comença demà" : `Comença d'aquí a ${n} dies`),
   enPlazo: (n: number) => (n === 0 ? "Últim dia avui" : n === 1 ? "Queda 1 dia" : `Queden ${n} dies`),
   calendarioNota: "Terminis generals de l'Agència Tributària. Si l'últim dia és festiu, passa al següent dia hàbil.",
+  plazosAntetitulo: "Calendari del contribuent",
+  plazosTitulo: "Els terminis d'Hisenda, sempre a la vista",
+  plazosTexto:
+    "Aquests són els propers venciments per a autònoms, empreses i particulars. Si portem els teus impostos, ens n'ocupem: et demanem els papers amb temps i els presentem dins de termini.",
+  plazosEnlace: "Veure el servei fiscal",
+  heroFotoPie: "El nostre despatx, a peu de carrer",
   paraQuienAntetitulo: "Per a qui treballem",
   paraQuienTitulo: "Cada client té la seva paperassa",
   publicos: [
