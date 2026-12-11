@@ -12,7 +12,7 @@ Web propia (no sale de un template de kit) para Assessoria Tot Tributs, S.L., C/
 - [ ] **WhatsApp:** sin número. Con `contacto.whatsapp`, salen los botones de WhatsApp (logotipo oficial de core) en hero, fichas, CTA y barra móvil.
 - [ ] **Segundo teléfono** 93 244 06 85 (sale en un directorio): ¿es suyo?
 - [ ] **Años de experiencia:** su web dice «22 años»; la SL es de 2016. La web nueva no da cifra. Con el año real, `negocio.anioFundacion`.
-- [ ] **Logo:** la marca de la cabecera es provisional (`components/Marca.tsx`, tres franjas + «Tot Tributs»). Pedir el logo en buena resolución.
+- [x] **Logo:** el oficial de tottributs.cat (`public/logo/assessoria-tot-tributs.png`, ysst 11-dic) en cabecera, pie y favicon (`app/icon.png`, el icono de libros). Solo existe a 240 × 63 px: pedir el original grande o en SVG y cambiar el archivo.
 - [ ] **Servicio «Declaración de la renta»** y sus puntos: deducido de que hacen IRPF y de su cartel de la campaña de la renta. Confirmar.
 - [ ] **Garantías** («Presupuesto sin compromiso», «Servicio a domicilio», «Tardes con cita previa»): del cartel de su puerta (foto de Google de 2018). Confirmar que siguen.
 - [ ] **«Cerca del metro Clot (L1 y L2) y de la estación Clot-Aragó»** (`dondeTexto`): comprobado solo por distancia en el mapa (~300 m).

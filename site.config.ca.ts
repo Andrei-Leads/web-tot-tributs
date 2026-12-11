@@ -11,6 +11,7 @@ export default defineSiteConfig({
     sector: "Assessoria fiscal, laboral i comptable",
     descripcionCorta:
       "Assessoria fiscal, laboral, comptable i jurídica al Clot (Barcelona) per a autònoms, pimes i particulars. Impostos, nòmines, comptabilitat i herències.",
+    logo: { src: "/logo/assessoria-tot-tributs.png", alt: "Assessoria Tot Tributs", origen: "cliente" },
     tipoSchema: ["HomeAndConstructionBusiness"],
   },
   contacto: {

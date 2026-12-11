@@ -15,6 +15,7 @@ export default defineSiteConfig({
     descripcionCorta:
       "Asesoría fiscal, laboral, contable y jurídica en el Clot (Barcelona) para autónomos, pymes y particulares. Impuestos, nóminas, contabilidad y herencias.",
     // El JSON-LD usa «AccountingService» (components/DatosNegocio.tsx): core aún no lo tiene en su lista.
+    logo: { src: "/logo/assessoria-tot-tributs.png", alt: "Assessoria Tot Tributs", origen: "cliente" },
     tipoSchema: ["HomeAndConstructionBusiness"],
   },
   contacto: {

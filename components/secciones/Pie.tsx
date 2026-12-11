@@ -22,7 +22,7 @@ export async function Pie({ negocio, contacto, redes, enlaces }: Props) {
     <footer data-oscuro className="bg-tinta text-white/85">
       <div className="contenedor grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <Marca claro className="text-white" />
+          <Marca alto={52} />
           <p className="mt-5 max-w-[30ch] font-titulo text-[22px] leading-snug text-white">{tx.pieLema}</p>
         </div>
         <div>

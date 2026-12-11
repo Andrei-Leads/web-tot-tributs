@@ -20,7 +20,7 @@ export async function Cabecera({ nombre, telefono, enlaces, idioma }: Props) {
     <header className="cabecera sticky top-0 z-30 isolate">
       <div className="contenedor flex min-h-[72px] items-center gap-4">
         <Link href="/" className="mr-auto no-underline" aria-label={`${nombre}, ${tx.inicio.toLowerCase()}`}>
-          <Marca />
+          <Marca alto={40} />
         </Link>
         <nav aria-label={tx.principal} className="hidden lg:block">
           <ul className="flex items-center gap-1">
