@@ -39,8 +39,8 @@ export default async function Inicio() {
       </section>
 
       <section aria-labelledby="equipo-titulo" className="border-y border-borde bg-superficie">
-        <div className="contenedor seccion grid gap-14 lg:grid-cols-[0.8fr_1.6fr]">
-          <div>
+        <div className="contenedor seccion grid gap-12 lg:grid-cols-[0.75fr_1.6fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="antetitulo">{tx.equipoAntetitulo}</p>
             <h2 id="equipo-titulo" className="h2 mt-5">
               {tx.equipoTitulo}
@@ -51,7 +51,7 @@ export default async function Inicio() {
               <IconoFlecha tamano={18} />
             </Link>
           </div>
-          <Equipo equipo={config.empresa.equipo} className="sm:grid-cols-1" />
+          <Equipo equipo={config.empresa.equipo} />
         </div>
       </section>
 

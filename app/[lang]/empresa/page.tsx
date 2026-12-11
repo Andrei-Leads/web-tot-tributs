@@ -45,7 +45,7 @@ export default async function Empresa() {
             <h2 id="equipo" className="h2 mt-5">
               {tx.nuestroEquipo}
             </h2>
-            <Equipo equipo={equipo} className="mt-12" />
+            <Equipo equipo={equipo} className="mt-12 lg:max-w-[880px]" />
           </div>
         </section>
       )}
